@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riwayat Pembayaran — KANTINKU</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="./assets/kantinku-logo.png" alt="KANTINKU" class="topbar-logo" />
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigasi Utama">
+      <a href="./kasir.html" class="nav-link">Kasir POS</a>
+      <a href="./stok.html" class="nav-link">Produk &amp; Stok</a>
+      <a href="./riwayat.html" class="nav-link active">Riwayat Pembayaran</a>
+    </nav>
+
+    <div class="topbar-user">
+      <span>Kasir: <strong>Rani Pratama</strong></span>
+      <a href="./login.html" class="btn btn-sm btn-outline">Keluar</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Riwayat Pembayaran Kasir</h1>
+        <p class="page-subtitle">Daftar transaksi yang telah dicatat oleh kasir.</p>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <input type="date" class="form-control" value="2026-12-12" aria-label="Filter tanggal transaksi" />
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kode Invoice</th>
+              <th>Tanggal</th>
+              <th>Kasir</th>
+              <th>Subtotal</th>
+              <th>Diskon</th>
+              <th>Total</th>
+              <th>Bayar</th>
+              <th>Metode</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>INV-20261212-0001</strong></td>
+              <td>2026-12-12 09:15</td>
+              <td>Rani Pratama</td>
+              <td>Rp 28.000</td>
+              <td>Rp 3.000</td>
+              <td><strong>Rp 25.000</strong></td>
+              <td>Rp 50.000</td>
+              <td><span class="badge badge-success">TUNAI</span></td>
+              <td>
+                <button type="button" class="btn btn-sm btn-outline" data-open-modal="detailModal">Detail</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>INV-20261212-0002</strong></td>
+              <td>2026-12-12 09:42</td>
+              <td>Rani Pratama</td>
+              <td>Rp 18.000</td>
+              <td>Rp 0</td>
+              <td><strong>Rp 18.000</strong></td>
+              <td>Rp 18.000</td>
+              <td><span class="badge badge-warning">QRIS</span></td>
+              <td>
+                <button type="button" class="btn btn-sm btn-outline" data-open-modal="detailModal">Detail</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Transaksi -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="detailModalTitle" class="modal-title">Detail Invoice INV-20261212-0001</h2>
+        <button type="button" class="btn btn-sm btn-outline" data-close-modal="detailModal" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Qty</th>
+              <th>Harga</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nasi Goreng Kantin</td>
+              <td>2</td>
+              <td>Rp 12.000</td>
+              <td>Rp 24.000</td>
+            </tr>
+            <tr>
+              <td>Es Teh Manis</td>
+              <td>1</td>
+              <td>Rp 4.000</td>
+              <td>Rp 4.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top: 14px;">
+        <div class="summary-row"><span>Subtotal</span><strong>Rp 28.000</strong></div>
+        <div class="summary-row"><span>Diskon Dinamis</span><strong>- Rp 3.000</strong></div>
+        <div class="summary-row summary-total"><span>Total Dibayar</span><span>Rp 25.000</span></div>
+        <div class="summary-row"><span>Kembalian</span><strong>Rp 25.000</strong></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="detailModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
