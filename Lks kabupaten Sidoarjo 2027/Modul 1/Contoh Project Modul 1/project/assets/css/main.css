@@ -1,0 +1,742 @@
+@font-face {
+  font-family: "Nunito Local";
+  src: url("../font/Nunito-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* ============================================================
+   Dasar aplikasi dan komponen bersama
+   ============================================================ */
+
+:root {
+  --ink: #18382a;
+  --green: #2f7d4c;
+  --lime: #a9df68;
+  --cream: #fffaf0;
+  --yellow: #ffd45c;
+  --shadow: 0 24px 70px rgba(11, 45, 27, 0.24);
+  color: var(--ink);
+  background: #dbeecb;
+  font-family: "Nunito Local", ui-rounded, system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, #fff9c9 0 8%, transparent 22%),
+    radial-gradient(circle at 85% 80%, #95cf6c 0 8%, transparent 24%),
+    linear-gradient(135deg, #dff2ca, #b9dda1);
+}
+
+button,
+input { font: inherit; }
+
+button { cursor: pointer; }
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.screen.active {
+  display: grid;
+  place-items: center;
+}
+
+.card,
+.modal-card {
+  position: relative;
+  width: min(94vw, 520px);
+  padding: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 34px;
+  background: rgba(255, 250, 240, 0.92);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: #66915c;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p { margin-top: 0; }
+
+h1 {
+  margin-bottom: 16px;
+  font-size: clamp(3.4rem, 11vw, 3.8rem);
+  font-weight: 900;
+  line-height: 0.77;
+  letter-spacing: -0.08em;
+}
+
+h1 span { color: var(--green); }
+
+h2 {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.button {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 10px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 17px;
+  font-weight: 900;
+  transition: transform 0.18s, filter 0.18s, box-shadow 0.18s;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+.button:focus-visible,
+.icon-button:focus-visible,
+.round-button:focus-visible,
+.dpad button:focus-visible {
+  outline: 4px solid rgba(255, 212, 92, 0.9);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.button.primary {
+  color: #fff;
+  background: linear-gradient(135deg, #3e9b5d, #256d43);
+  box-shadow: 0 12px 24px rgba(37, 109, 67, 0.25);
+}
+
+.button.secondary {
+  color: #5d4700;
+  background: var(--yellow);
+}
+
+.button.ghost {
+  color: var(--green);
+  background: transparent;
+}
+
+.icon-button,
+.round-button {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #edf5e8;
+  font-size: 1.45rem;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  place-items: center;
+  padding: 22px;
+  background: rgba(12, 47, 29, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.modal.open { display: grid; }
+
+.modal-card {
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 50;
+  padding: 13px 20px;
+  border-radius: 999px;
+  color: #fff;
+  background: #173b29;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: 0.25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ============================================================
+   Alur 1: Welcome dan Instruction
+   ============================================================ */
+
+.welcome-card { text-align: center; }
+
+.welcome-card::before,
+.welcome-card::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  content: "";
+  filter: blur(1px);
+}
+
+.welcome-card::before {
+  top: -45px;
+  left: -55px;
+  width: 120px;
+  height: 120px;
+  background: #f9db70;
+}
+
+.welcome-card::after {
+  right: -75px;
+  bottom: -55px;
+  width: 160px;
+  height: 160px;
+  background: #79b95d;
+}
+
+.lede {
+  max-width: 360px;
+  margin: 0 auto 30px;
+  color: #527060;
+  line-height: 1.6;
+}
+
+.welcome-card label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+.welcome-card input {
+  width: 100%;
+  height: 58px;
+  padding: 0 18px;
+  border: 2px solid #d6e5cc;
+  border-radius: 17px;
+  outline: 0;
+  background: #fff;
+  font-weight: 900;
+  transition: 0.2s;
+}
+
+.welcome-card input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(47, 125, 76, 0.13);
+}
+
+.saved-best {
+  margin: 12px 0 22px;
+  color: #809080;
+  font-size: 0.85rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+}
+
+.instruction-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.instruction-list > div {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 10px;
+}
+
+.instruction-list span { font-size: 1.7rem; }
+
+.instruction-list p {
+  margin: 0;
+  color: #5d705f;
+  line-height: 1.4;
+}
+
+.instruction-list strong { color: var(--ink); }
+
+/* ============================================================
+   Alur 2: Pemilihan level
+   ============================================================ */
+
+.back-home {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+}
+
+.difficulty-card { text-align: center; }
+
+.difficulty-options {
+  display: grid;
+  gap: 11px;
+  margin: 28px 0;
+}
+
+.difficulty-option {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  padding: 13px 18px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  color: var(--ink);
+  background: #f1f5eb;
+  text-align: left;
+  transition: 0.18s;
+}
+
+.difficulty-option:hover { transform: translateX(3px); }
+
+.difficulty-option.selected {
+  border-color: var(--green);
+  background: #e5f4d8;
+  box-shadow: 0 8px 22px rgba(47, 125, 76, 0.14);
+}
+
+.difficulty-icon {
+  grid-row: 1 / 3;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.difficulty-option strong { align-self: end; }
+
+.difficulty-option small {
+  align-self: start;
+  color: #718071;
+}
+
+/* ============================================================
+   Alur 3: Countdown
+   ============================================================ */
+
+.countdown-screen {
+  color: #fff;
+  background: rgba(12, 49, 29, 0.78);
+  text-align: center;
+}
+
+.countdown-screen p {
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.countdown-screen strong {
+  display: block;
+  font-size: min(40vw, 13rem);
+  line-height: 0.8;
+  text-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  animation: count-pop 0.7s both;
+}
+
+@keyframes count-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.35) rotate(-8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================================
+   Alur 4: Gameplay dan Pause
+   ============================================================ */
+
+.game-screen {
+  padding: 14px;
+  background: linear-gradient(180deg, #e5f3d2, #b9d997);
+}
+
+.game-shell { width: min(100%, 780px); }
+
+.game-header,
+.hud,
+.game-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.game-header { margin-bottom: 12px; }
+
+.mini-label {
+  margin: 0;
+  color: #6b846c;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.difficulty-pill {
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.hud {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hud-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 50%;
+  padding: 12px 18px;
+  border-radius: 17px;
+  box-shadow: 0 8px 18px rgba(25, 67, 36, 0.1);
+}
+
+.hud-card small { font-weight: 900; }
+
+.hud-card strong { font-size: 1.7rem; }
+
+.hud-card.best {
+  color: #d19b00;
+  background: #fff;
+}
+
+.hud-card.score {
+  color: #fff;
+  background: var(--green);
+}
+
+.hud-card.score.score-eat { animation: score-glow 0.45s; }
+
+@keyframes score-glow {
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(255, 212, 92, 0.45),
+      0 0 28px #ffe27f;
+    transform: scale(1.04);
+  }
+}
+
+.arena {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 9px solid #fff;
+  border-radius: 26px;
+  aspect-ratio: 16 / 11;
+  background: #498946 url("../icon/grass.jpg") center / cover;
+  box-shadow:
+    0 25px 60px rgba(29, 81, 43, 0.28),
+    inset 0 0 30px rgba(13, 56, 24, 0.2);
+  touch-action: none;
+}
+
+.segment,
+.food {
+  position: absolute;
+  will-change: transform;
+}
+
+.segment {
+  z-index: 2;
+  border-radius: 25%;
+  background: linear-gradient(145deg, #79d55d, #378e43);
+  box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.28),
+    inset -2px -2px 3px rgba(0, 50, 14, 0.22),
+    0 3px 6px rgba(13, 54, 18, 0.25);
+}
+
+.segment.tail { border-radius: 38% 38% 50% 50%; }
+
+.segment.head {
+  z-index: 3;
+  border-radius: 0;
+  background: center / contain no-repeat;
+  box-shadow: none;
+  transform-origin: center;
+}
+
+.food {
+  z-index: 1;
+  background: url("../icon/food.png") center / contain no-repeat;
+  filter: drop-shadow(0 4px 4px rgba(70, 20, 10, 0.3));
+  animation: food-pulse 1.25s ease-in-out infinite;
+}
+
+@keyframes food-pulse {
+  50% {
+    scale: 1.12;
+    rotate: 4deg;
+  }
+}
+
+.game-meta {
+  padding: 10px 5px 3px;
+  color: #48654c;
+  font-size: 0.82rem;
+}
+
+.game-meta b { color: var(--ink); }
+
+.dpad {
+  display: none;
+  grid-template-rows: repeat(2, 48px);
+  grid-template-columns: repeat(3, 54px);
+  justify-content: center;
+  width: 190px;
+  margin: 12px auto 0;
+  gap: 7px;
+}
+
+.dpad button {
+  border: 0;
+  border-radius: 15px;
+  color: #fff;
+  background: #347d4c;
+  box-shadow: 0 5px 0 #246039;
+  font-size: 1rem;
+}
+
+.dpad button:active {
+  box-shadow: 0 1px 0 #246039;
+  transform: translateY(4px);
+}
+
+.dpad button[data-direction="up"] { grid-column: 2; }
+
+.dpad button[data-direction="left"] {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+.dpad button[data-direction="down"] {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+.dpad button[data-direction="right"] {
+  grid-row: 2;
+  grid-column: 3;
+}
+
+.modal-card.compact,
+.gameover-card { text-align: center; }
+
+.big-icon {
+  margin-bottom: 12px;
+  font-size: 3rem;
+}
+
+/* ============================================================
+   Alur 5: Game Over
+   ============================================================ */
+
+.result-player { color: #6a7b6b; }
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 22px 0 12px;
+}
+
+.result-grid > div {
+  padding: 15px;
+  border-radius: 16px;
+  background: #edf5e8;
+}
+
+.result-grid small {
+  display: block;
+  color: #789079;
+  font-weight: 900;
+}
+
+.result-grid strong { font-size: 1.6rem; }
+
+.split-actions {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.text-button {
+  border: 0;
+  border-bottom: 1px solid #91a093;
+  color: #55715b;
+  background: none;
+  font-weight: 800;
+}
+
+/* ============================================================
+   Alur 6: Leaderboard
+   ============================================================ */
+
+.leaderboard-card { width: min(94vw, 650px); }
+
+.leaderboard-card > .icon-button {
+  float: left;
+  margin-right: 14px;
+}
+
+.local-note { color: #789079; }
+
+.leaderboard-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.leader-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 70px 64px;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 15px;
+  background: #f0f5eb;
+}
+
+.leader-row:first-child { background: #fff2bd; }
+
+.leader-rank {
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.leader-name {
+  overflow: hidden;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leader-name small {
+  display: block;
+  color: #809080;
+  font-weight: 600;
+}
+
+.leader-score {
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-align: right;
+}
+
+.leader-time {
+  color: #718071;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.empty-state {
+  padding: 35px;
+  color: #789079;
+  text-align: center;
+}
+
+/* ============================================================
+   Tampilan responsif
+   ============================================================ */
+
+@media (max-width: 620px) {
+  .card,
+  .modal-card {
+    padding: 34px 25px;
+    border-radius: 27px;
+  }
+
+  .game-screen {
+    align-items: start;
+    padding: 10px;
+  }
+
+  .arena {
+    border-width: 6px;
+    border-radius: 21px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .dpad { display: grid; }
+
+  .desktop-hint { display: none; }
+
+  .hud-card { padding: 9px 12px; }
+
+  .hud-card small { font-size: 0.64rem; }
+
+  .hud-card strong { font-size: 1.35rem; }
+
+  .game-meta { font-size: 0.76rem; }
+
+  .leader-row { grid-template-columns: 34px 1fr 54px; }
+
+  .leader-time { display: none; }
+}
+
+@media (max-height: 720px) and (min-width: 621px) {
+  .arena {
+    width: min(100%, calc(54vh * 16 / 11));
+    margin: auto;
+  }
+
+  .game-shell { display: grid; }
+
+  .dpad { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

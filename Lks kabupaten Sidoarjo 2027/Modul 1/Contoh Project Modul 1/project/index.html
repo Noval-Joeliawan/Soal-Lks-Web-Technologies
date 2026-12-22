@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143b28">
+  <title>Garden Snake</title>
+  <link rel="preload" href="assets/icon/grass.jpg" as="image">
+  <link rel="preload" href="assets/icon/snakeRun.png" as="image">
+  <link rel="preload" href="assets/icon/snakeEat.png" as="image">
+  <link rel="preload" href="assets/icon/food.png" as="image">
+  <link rel="preload" href="assets/icon/easy.png" as="image">
+  <link rel="preload" href="assets/icon/medium.png" as="image">
+  <link rel="preload" href="assets/icon/hard.png" as="image">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <main id="app">
+    <section id="welcome-screen" class="screen active" aria-labelledby="game-title">
+      <div class="card welcome-card">
+        <p class="eyebrow">A tiny garden adventure</p>
+        <h1 id="game-title">Garden <span>Snake</span></h1>
+        <p class="lede">tumbuh lebih panjang, dan jangan sampai menabrak!</p>
+        <label for="username">Nama pemain</label>
+        <input id="username" maxlength="20" autocomplete="nickname" placeholder="Masukkan namamu">
+        <p id="welcome-best" class="saved-best">Best score: 0</p>
+        <button id="play-button" class="button primary" disabled>Play Game <span>→</span></button>
+        <button id="instruction-button" class="button ghost">Cara bermain</button>
+      </div>
+    </section>
+
+    <section id="difficulty-screen" class="screen" aria-labelledby="difficulty-title">
+      <div class="card difficulty-card">
+        <button class="icon-button back-home" aria-label="Kembali">←</button>
+        <p class="eyebrow">Pilih tantangan</p>
+        <h2 id="difficulty-title">Seberapa cepat?</h2>
+        <div class="difficulty-options">
+          <button class="difficulty-option" data-difficulty="easy"><img class="difficulty-icon" src="assets/icon/easy.png" alt="" aria-hidden="true"><strong>Easy</strong><small>Santai · 180ms</small></button>
+          <button class="difficulty-option selected" data-difficulty="medium"><img class="difficulty-icon" src="assets/icon/medium.png" alt="" aria-hidden="true"><strong>Medium</strong><small>Lincah · 130ms</small></button>
+          <button class="difficulty-option" data-difficulty="hard"><img class="difficulty-icon" src="assets/icon/hard.png" alt="" aria-hidden="true"><strong>Hard</strong><small>Ngebut · 90ms</small></button>
+        </div>
+        <button id="start-button" class="button primary">Mulai permainan <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="countdown-screen" class="screen countdown-screen" aria-live="assertive">
+      <div><p>Bersiap!</p><strong id="countdown-value">3</strong></div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen" aria-label="Permainan Garden Snake">
+      <div class="game-shell">
+        <header class="game-header">
+          <div><p class="mini-label">Pemain</p><strong id="player-name">Player</strong></div>
+          <div class="header-actions"><span id="difficulty-label" class="difficulty-pill">Medium</span><button id="sound-button" class="round-button" aria-label="Matikan suara">🔊</button></div>
+        </header>
+        <div class="hud">
+          <div class="hud-card best"><small>BEST SCORE</small><strong id="best-score">0</strong></div>
+          <div id="score-panel" class="hud-card score"><small>SCORE</small><strong id="current-score">0</strong></div>
+        </div>
+        <div id="game-arena" class="arena" role="application" aria-label="Arena permainan"></div>
+        <div class="game-meta"><span>⏱ <b id="elapsed-time">00:00</b></span><span>Panjang <b id="snake-length">3</b></span><span class="desktop-hint">WASD bergerak · ESC jeda</span></div>
+        <div id="mobile-controls" class="dpad" aria-label="Kontrol arah">
+          <button data-direction="up" aria-label="Atas">▲</button>
+          <button data-direction="left" aria-label="Kiri">◀</button>
+          <button data-direction="down" aria-label="Bawah">▼</button>
+          <button data-direction="right" aria-label="Kanan">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="instruction-modal" class="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="instruction-title">
+        <button class="icon-button modal-close" aria-label="Tutup">×</button>
+        <p class="eyebrow">Panduan singkat</p><h2 id="instruction-title">Cara bermain</h2>
+        <div class="instruction-list">
+          <div><span>⌨️</span><p><strong>Gerakkan ular</strong><br>Gunakan W, A, S, D atau tombol arah di layar.</p></div>
+          <div><span>🍒</span><p><strong>Kumpulkan ceri</strong><br>Setiap ceri memberi 10 poin dan satu segmen baru.</p></div>
+          <div><span>🧱</span><p><strong>Hindari tabrakan</strong><br>Menabrak dinding atau tubuh sendiri mengakhiri permainan.</p></div>
+          <div><span>⏸️</span><p><strong>Ambil jeda</strong><br>Tekan Escape untuk menjeda atau melanjutkan.</p></div>
+        </div>
+        <button class="button primary modal-close-bottom">Mengerti!</button>
+      </div>
+    </div>
+
+    <div id="pause-modal" class="modal" aria-hidden="true">
+      <div class="modal-card compact" role="dialog" aria-modal="true"><div class="big-icon">⏸</div><p class="eyebrow">Permainan dijeda</p><h2>Istirahat sebentar?</h2><p>Ularmu akan menunggu di kebun.</p><button id="continue-button" class="button primary">Lanjutkan</button><button id="pause-home-button" class="button ghost">Kembali ke beranda</button></div>
+    </div>
+
+    <div id="gameover-modal" class="modal" aria-hidden="true">
+      <div class="modal-card gameover-card" role="dialog" aria-modal="true"><div class="big-icon">🍂</div><p class="eyebrow">Perjalanan berakhir</p><h2>Game Over</h2><p id="result-player" class="result-player">Kerja bagus, Player!</p>
+        <div class="result-grid"><div><small>SKOR</small><strong id="result-score">0</strong></div><div><small>BEST</small><strong id="result-best">0</strong></div><div><small>WAKTU</small><strong id="result-time">00:00</strong></div><div><small>PANJANG</small><strong id="result-length">3</strong></div></div>
+        <button id="save-score-button" class="button secondary">Simpan skor</button><button id="leaderboard-button" class="button primary">Leaderboard</button><div class="split-actions"><button id="play-again-button" class="text-button">Main lagi</button><button id="home-button" class="text-button">Beranda</button></div>
+      </div>
+    </div>
+
+    <div id="leaderboard-modal" class="modal" aria-hidden="true">
+      <div class="modal-card leaderboard-card" role="dialog" aria-modal="true" aria-labelledby="leaderboard-title"><button id="close-leaderboard" class="icon-button" aria-label="Kembali">←</button><p class="eyebrow">Hall of fame</p><h2 id="leaderboard-title">Leaderboard</h2><p class="local-note">Tersimpan lokal di perangkat ini</p><div id="leaderboard-list" class="leaderboard-list"></div></div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="js/welcome.js" defer></script>
+  <script src="js/selectLevel.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/gameplay.js" defer></script>
+</body>
+</html>
