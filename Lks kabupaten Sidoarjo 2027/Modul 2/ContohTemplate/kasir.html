@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasir POS — KANTINKU</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="./assets/kantinku-logo.png" alt="KANTINKU" class="topbar-logo" />
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigasi Utama">
+      <a href="./kasir.html" class="nav-link active">Kasir POS</a>
+      <a href="./stok.html" class="nav-link">Produk &amp; Stok</a>
+      <a href="./riwayat.html" class="nav-link">Riwayat Pembayaran</a>
+    </nav>
+
+    <div class="topbar-user">
+      <span>Kasir: <strong>Rani Pratama</strong></span>
+      <a href="./login.html" class="btn btn-sm btn-outline">Keluar</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Transaksi Kasir Kantin</h1>
+        <p class="page-subtitle">Pilih menu, atur diskon dinamis, lalu catat pembayaran.</p>
+      </div>
+      <input
+        id="searchProduct"
+        type="search"
+        class="form-control"
+        style="max-width: 280px;"
+        placeholder="Cari nama produk..."
+        aria-label="Cari produk"
+      />
+    </div>
+
+    <div class="pos-layout">
+      <!-- Kolom Kiri: Kategori & Produk -->
+      <section aria-label="Daftar Produk">
+        <div class="category-tabs" role="tablist" aria-label="Filter Kategori">
+          <button type="button" class="tab-btn active" data-category="ALL">Semua</button>
+          <button type="button" class="tab-btn" data-category="Makanan Berat">Makanan Berat</button>
+          <button type="button" class="tab-btn" data-category="Minuman">Minuman</button>
+          <button type="button" class="tab-btn" data-category="Jajanan & Snack">Jajanan &amp; Snack</button>
+        </div>
+
+        <div id="productGrid" class="product-grid">
+          <article class="product-card" data-id="1" data-title="Nasi Goreng Kantin" data-price="12000" data-category="Makanan Berat" data-stock="30">
+            <div>
+              <span class="product-category">Makanan Berat</span>
+              <h2 class="product-title">Nasi Goreng Kantin</h2>
+            </div>
+            <div class="product-meta">
+              <span class="product-price">Rp 12.000</span>
+              <span class="badge badge-success">Stok: 30</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm btn-add-cart">+ Tambah</button>
+          </article>
+
+          <article class="product-card" data-id="2" data-title="Mie Ayam Bakso" data-price="14000" data-category="Makanan Berat" data-stock="25">
+            <div>
+              <span class="product-category">Makanan Berat</span>
+              <h2 class="product-title">Mie Ayam Bakso</h2>
+            </div>
+            <div class="product-meta">
+              <span class="product-price">Rp 14.000</span>
+              <span class="badge badge-success">Stok: 25</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm btn-add-cart">+ Tambah</button>
+          </article>
+
+          <article class="product-card" data-id="4" data-title="Es Teh Manis" data-price="4000" data-category="Minuman" data-stock="50">
+            <div>
+              <span class="product-category">Minuman</span>
+              <h2 class="product-title">Es Teh Manis</h2>
+            </div>
+            <div class="product-meta">
+              <span class="product-price">Rp 4.000</span>
+              <span class="badge badge-success">Stok: 50</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm btn-add-cart">+ Tambah</button>
+          </article>
+
+          <article class="product-card" data-id="7" data-title="Roti Bakar Cokelat" data-price="8000" data-category="Jajanan & Snack" data-stock="5">
+            <div>
+              <span class="product-category">Jajanan &amp; Snack</span>
+              <h2 class="product-title">Roti Bakar Cokelat</h2>
+            </div>
+            <div class="product-meta">
+              <span class="product-price">Rp 8.000</span>
+              <span class="badge badge-warning">Stok: 5</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm btn-add-cart">+ Tambah</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Keranjang & Pembayaran -->
+      <aside class="card" aria-label="Keranjang Pembayaran">
+        <h2 class="modal-title" style="margin-bottom: 12px;">Keranjang Belanja</h2>
+
+        <div id="cartEmpty" class="empty-state" style="margin-bottom: 14px;">
+          Belum ada item dipilih. Klik <strong>+ Tambah</strong> pada produk.
+        </div>
+
+        <div id="cartList" class="cart-list"></div>
+
+        <form id="checkoutForm">
+          <div class="form-group">
+            <label for="discountInput" class="form-label">Diskon Transaksi (Rp) — Dinamis</label>
+            <input
+              id="discountInput"
+              type="number"
+              min="0"
+              value="0"
+              class="form-control"
+              placeholder="0"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod" class="form-label">Metode Pembayaran</label>
+            <select id="paymentMethod" class="form-control">
+              <option value="TUNAI">Tunai</option>
+              <option value="QRIS">QRIS</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="paidInput" class="form-label">Jumlah Bayar (Rp)</label>
+            <input
+              id="paidInput"
+              type="number"
+              min="0"
+              value="0"
+              class="form-control"
+              placeholder="Masukkan nominal bayar"
+            />
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="summarySubtotal">Rp 0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Diskon</span>
+            <strong id="summaryDiscount">- Rp 0</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total Bayar</span>
+            <span id="summaryTotal">Rp 0</span>
+          </div>
+          <div class="summary-row" style="margin-top: 8px;">
+            <span>Kembalian</span>
+            <strong id="summaryChange">Rp 0</strong>
+          </div>
+
+          <div id="checkoutAlert" class="alert alert-info" style="display: none; margin-top: 12px;" role="status"></div>
+
+          <button type="submit" id="btnCheckout" class="btn btn-accent btn-block" style="margin-top: 12px;" disabled>
+            Simpan Transaksi &amp; Cetak Struk
+          </button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produk &amp; Stok — KANTINKU</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="./assets/kantinku-logo.png" alt="KANTINKU" class="topbar-logo" />
+    </div>
+
+    <nav class="topbar-nav" aria-label="Navigasi Utama">
+      <a href="./kasir.html" class="nav-link">Kasir POS</a>
+      <a href="./stok.html" class="nav-link active">Produk &amp; Stok</a>
+      <a href="./riwayat.html" class="nav-link">Riwayat Pembayaran</a>
+    </nav>
+
+    <div class="topbar-user">
+      <span>Kasir: <strong>Rani Pratama</strong></span>
+      <a href="./login.html" class="btn btn-sm btn-outline">Keluar</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Master Produk &amp; Stok Kantin</h1>
+        <p class="page-subtitle">Pantau stok harian dan catat penambahan stok masuk.</p>
+      </div>
+      <button type="button" class="btn btn-primary" data-open-modal="stockModal">+ Tambah Stok Masuk</button>
+    </div>
+
+    <section class="card">
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Produk</th>
+              <th>Kategori</th>
+              <th>Harga Satuan</th>
+              <th>Stok Terkini</th>
+              <th>Tanggal Update</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1</td>
+              <td>Nasi Goreng Kantin</td>
+              <td>Makanan Berat</td>
+              <td>Rp 12.000</td>
+              <td>30</td>
+              <td>2026-12-12</td>
+              <td><span class="badge badge-success">Tersedia</span></td>
+            </tr>
+            <tr>
+              <td>#2</td>
+              <td>Mie Ayam Bakso</td>
+              <td>Makanan Berat</td>
+              <td>Rp 14.000</td>
+              <td>25</td>
+              <td>2026-12-12</td>
+              <td><span class="badge badge-success">Tersedia</span></td>
+            </tr>
+            <tr>
+              <td>#4</td>
+              <td>Es Teh Manis</td>
+              <td>Minuman</td>
+              <td>Rp 4.000</td>
+              <td>50</td>
+              <td>2026-12-12</td>
+              <td><span class="badge badge-success">Tersedia</span></td>
+            </tr>
+            <tr>
+              <td>#7</td>
+              <td>Roti Bakar Cokelat</td>
+              <td>Jajanan &amp; Snack</td>
+              <td>Rp 8.000</td>
+              <td>5</td>
+              <td>2026-12-12</td>
+              <td><span class="badge badge-warning">Menipis</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Tambah Stok -->
+  <div id="stockModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="stockModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="stockModalTitle" class="modal-title">Tambah Stok Masuk</h2>
+        <button type="button" class="btn btn-sm btn-outline" data-close-modal="stockModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="stockForm">
+        <div class="form-group">
+          <label for="stockProduct" class="form-label">Produk</label>
+          <select id="stockProduct" class="form-control" required>
+            <option value="1">Nasi Goreng Kantin</option>
+            <option value="2">Mie Ayam Bakso</option>
+            <option value="4">Es Teh Manis</option>
+            <option value="7">Roti Bakar Cokelat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stockQty" class="form-label">Jumlah Stok Masuk</label>
+          <input id="stockQty" type="number" min="1" class="form-control" placeholder="Contoh: 20" required />
+        </div>
+        <div class="form-group">
+          <label for="stockDate" class="form-label">Tanggal</label>
+          <input id="stockDate" type="date" class="form-control" value="2026-12-12" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="stockModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Stok</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
